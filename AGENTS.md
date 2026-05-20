@@ -142,3 +142,12 @@ Example: If asked to "create a blog post schema", read `skills/sanity-best-pract
 - **Never:**
   - Hardcode API tokens (use `process.env`).
   - Use loose types (`any`) for Sanity content.
+
+## Cursor Cloud specific instructions
+
+This repo is a static content toolkit (agent skills, plugin manifests, validation scripts). There is no application server, database, or dev server to start.
+
+- **Validation is the primary dev workflow.** Run `npm run validate:all` to check all skills and the Cursor plugin manifest. See `package.json` for per-skill validation scripts (e.g. `npm run validate:sanity`).
+- **Use npm, not pnpm.** The repo uses `package-lock.json`; see `CONTRIBUTING.md`.
+- **No build step.** There is no compiled output. All content is markdown and JSON.
+- **Skill reference files in `skills/sanity-best-practices/references/` must have `name` and `description` YAML frontmatter** — they are served as rules via the Sanity MCP server.
