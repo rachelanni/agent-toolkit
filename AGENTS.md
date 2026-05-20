@@ -142,3 +142,13 @@ Example: If asked to "create a blog post schema", read `skills/sanity-best-pract
 - **Never:**
   - Hardcode API tokens (use `process.env`).
   - Use loose types (`any`) for Sanity content.
+
+## Cursor Cloud specific instructions
+
+This repository is a **content/skills-only toolkit** with no runtime application. Development consists of editing markdown skill files and running validation.
+
+- **Package manager:** npm (not pnpm). Use `npm ci` to install.
+- **Lint/test equivalent:** `npm run validate:all` — validates all skills via `skills-ref` and the Cursor plugin manifest via `scripts/validate-cursor-plugin.mjs`.
+- **No server to run:** There is no dev server, database, or build step. The "hello world" for this repo is passing `npm run validate:all`.
+- **Node.js ≥18** is required (v22 works fine).
+- **CI mirrors local validation:** GitHub Actions runs the same `npm run validate` and `npm run validate:cursor-plugin` commands.
